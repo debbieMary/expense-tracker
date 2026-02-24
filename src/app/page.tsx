@@ -10,14 +10,15 @@ import Modal from '@/components/UI/Modal';
 import ExpenseForm from '@/components/Expenses/ExpenseForm';
 import { ToastContainer } from '@/components/UI/Toast';
 import { useToast } from '@/hooks/useToast';
-import { Expense } from '@/types/expense';
+import CloudExportDrawer from '@/components/CloudExport/CloudExportDrawer';
 
 const ACCENT = '#C9849A';
 
 export default function DashboardPage() {
   const { expenses, isLoaded, addExpense } = useExpenses();
   const { toasts, addToast, removeToast }  = useToast();
-  const [addOpen, setAddOpen]              = useState(false);
+  const [addOpen, setAddOpen]       = useState(false);
+  const [cloudOpen, setCloudOpen]   = useState(false);
 
   if (!isLoaded) return (
     <div className="flex items-center justify-center min-h-[60vh]">
@@ -36,6 +37,15 @@ export default function DashboardPage() {
             <h1 className="text-2xl font-bold text-gray-800">Dashboard</h1>
             <p style={{ color: '#D4A0B0' }} className="text-sm mt-1">Track and analyze your spending</p>
           </div>
+          <button onClick={() => setCloudOpen(true)}
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold border transition-all hover:opacity-80 shadow-sm"
+            style={{ borderColor: ACCENT, color: ACCENT }}>
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
+                d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+            </svg>
+            Cloud Export
+          </button>
           <button onClick={() => setAddOpen(true)}
             style={{ background: ACCENT }}
             className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-white text-sm font-semibold hover:opacity-90 transition-opacity shadow-sm">
@@ -55,6 +65,8 @@ export default function DashboardPage() {
 
         <RecentExpenses expenses={expenses} />
       </div>
+
+      <CloudExportDrawer isOpen={cloudOpen} onClose={() => setCloudOpen(false)} expenses={expenses} />
 
       <Modal isOpen={addOpen} onClose={() => setAddOpen(false)} title="Add New Expense">
         <ExpenseForm
