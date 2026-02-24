@@ -2,11 +2,11 @@ import { Expense } from '@/types/expense';
 import { formatDisplayDate } from './date';
 
 export function exportToCSV(expenses: Expense[], filename = 'expenses.csv'): void {
-  const headers = ['Date', 'Amount', 'Category', 'Description'];
+  const headers = ['Date', 'Category', 'Amount', 'Description'];
   const rows = expenses.map((e) => [
     formatDisplayDate(e.date),
-    e.amount.toFixed(2),
     e.category,
+    e.amount.toFixed(2),
     `"${e.description.replace(/"/g, '""')}"`,
   ]);
 
